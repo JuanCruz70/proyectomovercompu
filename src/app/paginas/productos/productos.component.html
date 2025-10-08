@@ -1,0 +1,90 @@
+<div class="fondo-producto fade-in">
+<!-- Título centrado con clase para animación -->
+<h1 class="text-center my-4 fade-in">PRODUCTOS</h1>
+
+<!-- Formulario que contiene el buscador -->
+ <!-- El submit del formulario se previene para no recargar la pagina -->
+<form class="d-flex justify-content-center mb-4" (submit)="$event.
+preventDefault()">
+
+<!-- Campo de texto par aingresar el filtro -->
+ <!-- Usa ngModel para enlace bidireccional con la variable textoFiltroActual -->
+  <!-- Cada vez que cambia el texto, se llama al metodo buscar() -->
+   <input
+   type="text"
+   class="form-control w-50"
+   placeholder="Buscar productos..."
+   [(ngModel)]="textoFiltroActual"
+   (ngModelChange)="buscar()"
+   name="busqueda"
+   />
+
+   <!-- Boton para limpiar el filtro, solo aparece si hay texto -->
+    <!-- Llama al metodo limpiarFiltro() al hacer -->
+     <button *ngIf="textoFiltroActual" type="button" class="btn btn-outline-secondary ms-2"
+     (click)="limpiarFiltro()">
+    &times;
+  </button>
+  </form>
+
+<!-- Contenedor principal de las tarjetas de productos, con animación -->
+<div class="card-container fade-in">
+
+  <!-- Verifica si existe el array "Productos" y si tiene elementos -->
+  <ng-container *ngIf="ProductosFiltrados.length > 0; else noResultados">
+
+    <!-- Itera sobre cada producto en el array "Productos" -->
+    <ng-container *ngFor="let producto of ProductosFiltrados" class="card shadow-sm m-2">
+
+      <!-- Muestra la tarjeta solo si el producto está disponible -->
+      <div *ngIf="producto.disponibilidad" class="card producto-card fade-in">
+
+        <!-- Imagen del producto con clase para animación -->
+        <img [src]="producto.imagen" alt="{{ producto.nombre }}" class="product-image fade-in">
+
+        <!-- Cuerpo de la tarjeta -->
+        <div class="card-body fade-in">
+
+          <!-- Título del producto -->
+          <h2 class="card-title fade-in">{{ producto.nombre }}</h2>
+
+          <!-- Descripción del producto -->
+          <p class="card-text fade-in">{{ producto.descripcion }}</p>
+
+          <!-- Precio del producto, utilizando el pipe 'currency' para formatear -->
+          <p class="card-price fade-in">Precio: {{ producto.precio | currency }}</p>
+
+          <!-- Contenedor de botones de acción (agregar al carrito y a favoritos) -->
+          <div class="d-flex justify-content-center align-items-center gap-2 fade-in">
+
+            <!-- Botón para agregar el producto al carrito -->
+            <button type="button" class="btn btn-outline-primary fade-in" (click)="agregar(producto)">
+              <i class="bi bi-cart-plus fade-in"></i>
+            </button>
+
+            <!-- Botón para agregar el producto a favoritos -->
+            <button type="button" class="btn btn-outline-danger fade-in" (click)="agregarAFavoritos(producto)">
+              <i class="bi bi-heart fade-in"></i>
+            </button>
+
+          </div> <!-- Fin contenedor de botones -->
+
+        </div> <!-- Fin card-body -->
+      </div> <!-- Fin tarjeta individual -->
+    </ng-container>
+  </ng-container>
+  <!-- Mensaje centrado cuando no hay productos que coincidan con el filtro -->
+   <ng-template #noResultados>
+    <p class="text-center">No se encontraron productos con esos criterios.</p>
+   </ng-template>
+</div> <!-- Fin contenedor de tarjetas -->
+
+<!-- Botón flotante de WhatsApp -->
+<a 
+  href="https://wa.me/5491123456789?text=Hola!%20Estoy%20interesado%20en%20los%20productos." 
+  class="whatsapp-button" 
+  target="_blank" 
+  aria-label="Contactar por WhatsApp">
+  <i class="bi bi-whatsapp"></i>
+</a>
+</div>
